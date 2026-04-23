@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA IRON | Exclusive Women's Fitness Club</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* --- HIGH-ATTRACTION PALETTE --- */
+            --primary-glow: #00ffc3;    /* Electric Emerald */
+            --primary-dark: #00a37c;
+            --accent-gold: #f2e1ac;     /* Champagne Silk */
+            --bg-black: #050505;
+            --glass-bg: rgba(20, 20, 20, 0.7);
+            --text-white: #ffffff;
+            --text-dim: #b0b0b0;
+            --card-border: rgba(0, 255, 195, 0.2);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .logo { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 3px; }
+        .logo span { color: var(--primary-glow); text-shadow: 0 0 15px rgba(0, 255, 195, 0.5); }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 35px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-white);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary-glow); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: clamp(2.8rem, 10vw, 5.5rem); line-height: 1.1; margin-bottom: 15px; text-transform: uppercase; }
+        .hero h1 span { color: var(--primary-glow); font-style: italic; }
+        .hero p { max-width: 700px; margin-bottom: 40px; font-size: 1.2rem; color: var(--text-dim); font-weight: 300; letter-spacing: 1px; }
+
+        .btn-main {
+            padding: 20px 50px;
+            background: var(--primary-glow);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 255, 195, 0.2);
+        }
+        .btn-main:hover { 
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 255, 195, 0.4);
+            background: #fff;
+        }
+
+        /* Services Section */
+        section { padding: 120px 8%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 10px; color: var(--accent-gold); }
+        .section-header p { color: var(--primary-glow); text-transform: uppercase; letter-spacing: 5px; font-size: 0.75rem; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 2px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover { 
+            border-color: var(--primary-glow);
+            background: rgba(0, 255, 195, 0.05);
+            transform: translateY(-5px);
+        }
+
+        /* Facility Icons */
+        .facility-icon {
+            font-size: 2rem;
+            color: var(--primary-glow);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 { color: var(--primary-glow); margin-bottom: 15px; font-size: 1.4rem; text-transform: uppercase; }
+        .service-card p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* Read More Functionality */
+        .more-info {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: var(--text-white);
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: var(--primary-glow);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pricing Section */
+        .pricing-section { background: linear-gradient(to bottom, #050505, #111); }
+        .price-card {
+            background: #111;
+            padding: 70px 45px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .price-card.featured { 
+            background: #000;
+            border: 2px solid var(--primary-glow);
+            box-shadow: 0 0 40px rgba(0, 255, 195, 0.1);
+        }
+        .price-card h2 { font-size: 4rem; margin: 30px 0; color: var(--text-white); }
+        .price-card h2 span { font-size: 1.2rem; color: var(--primary-glow); }
+        .price-card ul { list-style: none; margin: 40px 0; text-align: left; }
+        .price-card li { margin-bottom: 18px; color: var(--text-dim); font-size: 0.95rem; }
+        .price-card li::before { content: "→"; color: var(--primary-glow); margin-right: 15px; font-weight: bold; }
+
+        /* Modal Application Form */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #111;
+            padding: 60px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid var(--primary-glow);
+            position: relative;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary-glow); }
+
+        footer {
+            padding: 80px 8%;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.5rem; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LUNA<span>IRON</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Philosophy</a></li>
+            <li><a href="#services">Experience</a></li>
+            <li><a href="#plans">Membership</a></li>
+            <li><a href="#plans" class="btn-main" style="padding: 10px 25px; font-size: 0.7rem;">Apply</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>THE <span>FEMININE</span> FORCE</h1>
+        <p>A private sanctuary for the elite woman. Where high-intensity meets high luxury.</p>
+        <a href="#plans" class="btn-main">View Tiers</a>
+    </header>
+
+    <section id="services">
+        <div class="section-header">
+            <p>The Standards</p>
+            <h2>Bespoke <span>Facilities</span></h2>
+        </div>
+        <div class="grid-container">
+            <div class="service-card">
+                <i class="fas fa-microchip facility-icon"></i>
+                <h3>Bio-Hack Suite</h3>
+                <p>Infrared therapy, localized cryo-recovery, and compression technology.</p>
+                <div id="info-bio" class="more-info">
+                    Our suite utilizes medical-grade tech to optimize cellular repair. Members enjoy unlimited access to localized cryotherapy and Normatec compression systems to eliminate fatigue instantly.
+                </div>
+                <button class="read-more-btn" onclick="toggleInfo('info-bio', this)">Learn More +</button>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-spa facility-icon"></i>
+                <h3>The Vanity Lab</h3>
+                <p>Premium post-workout experience with luxury skincare and professional tools.</p>
+                <div id="info-vanity" class="more-info">
+                    Equipped with Dyson styling stations, Oribe hair care, and vitamin-infused rain showers to ensure you leave the club looking as powerful as you feel.
+                </div>
+                <button class="read-more-btn" onclick="toggleInfo('info-vanity', this)">Learn More +</button>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-calendar-check facility-icon"></i>
+                <h3>Cycle Syncing</h3>
+                <p>Training protocols that adjust to your biological clock and hormones.</p>
+                <div id="info-cycle" class="more-info">
+                    We provide personalized data-driven workouts that align with your menstrual phases, maximizing performance during your follicular phase and prioritizing recovery during the luteal phase.
+                </div>
+                <button class="read-more-btn" onclick="toggleInfo('info-cycle', this)">Learn More +</button>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-user-shield facility-icon"></i>
+                <h3>Privacy First</h3>
+                <p>Total no-phone policy and a strictly vetted female-only membership.</p>
+                <div id="info-privacy" class="more-info">
+                    We maintain a sacred training environment. No cameras, no recording, and a rigorous vetting process to ensure every member feels secure and focused on their progress.
+                </div>
+                <button class="read-more-btn" onclick="toggleInfo('info-privacy', this)">Learn More +</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" class="pricing-section">
+        <div class="section-header">
+            <p>Your Journey</p>
+            <h2>Private <span>Membership</span></h2>
+        </div>
+        <div class="grid-container">
+            <div class="price-card">
+                <h3>ESSENCE</h3>
+                <h2>$95<span>/mo</span></h2>
+                <ul>
+                    <li>Priority Gym Access</li>
+                    <li>The Vanity Lab Access</li>
+                    <li>Unlimited Mat Pilates</li>
+                </ul>
+                <button class="btn-main" onclick="openReg('Essence')">Apply Now</button>
+            </div>
+
+            <div class="price-card featured">
+                <h3>RADIANCE</h3>
+                <h2>$175<span>/mo</span></h2>
+                <ul>
+                    <li>Everything in Essence</li>
+                    <li>24/7 Concierge Access</li>
+                    <li>Complimentary Wellness Shots</li>
+                    <li>Full Bio-Hack Suite Usage</li>
+                </ul>
+                <button class="btn-main" onclick="openReg('Radiance')">Apply Now</button>
+            </div>
+
+            <div class="price-card">
+                <h3>CELESTIAL</h3>
+                <h2>$350<span>/mo</span></h2>
+                <ul>
+                    <li>Everything in Radiance</li>
+                    <li>Weekly Private Coaching</li>
+                    <li>Laundry & Locker Service</li>
+                    <li>Monthly Pelvic Health Assessment</li>
+                </ul>
+                <button class="btn-main" onclick="openReg('Celestial')">Apply Now</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="regModal" class="modal">
+        <div class="modal-content">
+            <span style="position:absolute; right:30px; top:20px; font-size:2rem; cursor:pointer;" onclick="closeReg()">&times;</span>
+            <h2 style="margin-bottom:10px;">Membership <span>Application</span></h2>
+            <p style="color:var(--text-dim);">Vetting process for Tier: <span id="planDisplayName" style="color:var(--primary-glow)"></span></p>
+            
+            <form id="gymForm" style="margin-top: 20px;">
+                <input type="text" placeholder="Full Legal Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Mobile" required>
+                <select required>
+                    <option value="">Primary Motivation</option>
+                    <option>Performance & Strength</option>
+                    <option>Hormonal Health</option>
+                    <option>Post-Natal Recovery</option>
+                </select>
+                <button type="submit" class="btn-main" style="width: 100%; margin-top: 10px;">Submit for Review</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="logo">LUNA<span>IRON</span></div>
+        <p style="color:#444; margin-top: 20px; font-size: 0.8rem;">EST. 2026. PRIVATE MEMBER CLUB. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Toggle Facility Information
+        function toggleInfo(id, btn) {
+            const infoDiv = document.getElementById(id);
+            if (infoDiv.style.display === "block") {
+                infoDiv.style.display = "none";
+                btn.innerText = "Learn More +";
+            } else {
+                infoDiv.style.display = "block";
+                btn.innerText = "Show Less -";
+            }
+        }
+
+        function openReg(plan) {
+            const modal = document.getElementById('regModal');
+            document.getElementById('planDisplayName').innerText = plan;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReg() {
+            const modal = document.getElementById('regModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('gymForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Your application has been submitted to the board. We will contact you shortly.');
+            closeReg();
+        });
+    </script>
+</body>
+</html>
